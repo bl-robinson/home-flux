@@ -80,6 +80,8 @@ spec:
       logLevel: INFO
       updateStrategy:
         type: Recreate
+      # Gives the preStop hook below time to drain the queue (chart default is 2s).
+      terminationGracePeriodSeconds: 150
     clamav:
       enabled: false
     webmail:
@@ -87,6 +89,50 @@ spec:
       persistence:
         claimNameOverride: ""
   releaseName: mailu
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: Deployment
+              name: mailu-postfix
+            patch: |
+              # The postfix queue (and its unix sockets) must not live on NFS: the
+              # sockets go stale within minutes and smtpd starts crashing. With
+              # single_pvc the chart forces the shared NFS claim, so swap the volume
+              # here. The queue is normally empty; an emptyDir loses whatever is in
+              # it when the pod is replaced, hence the drain hook below.
+              - op: test
+                path: /spec/template/spec/volumes/0/name
+                value: data
+              - op: replace
+                path: /spec/template/spec/volumes/0
+                value:
+                  name: data
+                  emptyDir:
+                    sizeLimit: 2Gi
+              - op: test
+                path: /spec/template/spec/containers/0/name
+                value: postfix
+              # Before shutdown, wait (up to ~2 min) for the queue to empty, nudging
+              # deferred mail every 10s. Anything still queued after that is lost.
+              - op: add
+                path: /spec/template/spec/containers/0/lifecycle
+                value:
+                  preStop:
+                    exec:
+                      command:
+                        - /bin/sh
+                        - -c
+                        - |
+                          i=0
+                          while [ "$i" -lt 60 ]; do
+                            n=$(find /queue/maildrop /queue/incoming /queue/active /queue/deferred -type f 2>/dev/null | wc -l)
+                            [ "$n" -eq 0 ] && exit 0
+                            [ $((i % 5)) -eq 0 ] && postqueue -f
+                            i=$((i + 1))
+                            sleep 2
+                          done
+                          echo "preStop: $n message(s) still queued at shutdown" > /proc/1/fd/1
   install:
     remediation:
       retries: 3
