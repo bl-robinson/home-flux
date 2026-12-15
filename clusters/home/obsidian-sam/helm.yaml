@@ -24,6 +24,11 @@ spec:
     fullnameOverride: obsidian-sam   # -> StatefulSet obsidian-sam-couchdb, Service obsidian-sam-svc-couchdb
     clusterSize: 1
 
+    # Chart 4.6.3 pins CouchDB 3.5.1; 3.5.4 (2026-12-08) fixes 8 CVEs
+    image:
+      repository: apache/couchdb
+      tag: "3.5.4"
+
     # Credentials are bootstrapped by Terraform (terraform-k8s-cluster-bootstrap/obsidian.tf)
     createAdminSecret: false
     extraSecretName: couchdb-admin
@@ -44,7 +49,7 @@ spec:
 
     initImage:
       repository: busybox
-      tag: "1.37.0"
+      tag: "1.38.0"
       pullPolicy: IfNotPresent
 
     resources:
