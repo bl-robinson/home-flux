@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: web
-        image: container-registry.k8s.home.blrobinson.uk/docker-web:sha-30c6baf
+        image: container-registry.k8s.home.blrobinson.uk/docker-web:sha-1bb6294
         ports:
           - containerPort: 80
         volumeMounts:
