@@ -17,13 +17,13 @@ spec:
   chart:
     spec:
       chart: mosquitto
-      version: '0.6.1'
+      version: '0.7.0'
       sourceRef:
         kind: HelmRepository
         name: bdclark
   values:
     image:
-      tag: "2.0.22"
+      tag: "2.0.23"
     service:
       type: ClusterIP
       ports:
