@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: dns
-        image: container-registry.k8s.home.blrobinson.uk/docker-dns:sha-8cf8dc5
+        image: container-registry.k8s.home.blrobinson.uk/docker-dns:sha-633003c
         resources:
           requests:
             cpu: "150m"
