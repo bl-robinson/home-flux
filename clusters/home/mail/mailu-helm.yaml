@@ -25,6 +25,8 @@ spec:
       - mail.blrobinson.uk
       - webmail.blrobinson.uk
     domain: blrobinson.uk
+    # Chart 2.8.0 is latest; pin newest stable Mailu images (chart defaults to appVersion 2024.06.58).
+    mailuVersion: '2024.06.79'
     # existingSecret: mailu_sec
     # secret: ""
     initialAccount:
