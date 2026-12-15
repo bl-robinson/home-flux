@@ -20,7 +20,7 @@ spec:
   chart:
     spec:
       chart: loki
-      version: '20.0.2'
+      version: '22.1.1'
       sourceRef:
         kind: HelmRepository
         name: grafana
