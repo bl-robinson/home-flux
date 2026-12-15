@@ -1,7 +1,7 @@
 namespace: metallb-system
 
 resources:
-  - github.com/metallb/metallb/config/frr?ref=v0.16.1
+  - github.com/metallb/metallb/config/frr?ref=v0.16.2
   - ipaddresspool.yaml
 
 patches:
