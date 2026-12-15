@@ -2,7 +2,7 @@ namespace: monitoring
 
 resources:
   - namespace.yaml
-  - https://raw.githubusercontent.com/prometheus-operator/prometheus-operator/v0.94.2/bundle.yaml
+  - https://raw.githubusercontent.com/prometheus-operator/prometheus-operator/v0.96.0/bundle.yaml
   - prometheus-rbac.yaml
   - prometheus.yaml
   - grafana.yaml
