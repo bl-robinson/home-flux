@@ -67,6 +67,13 @@ spec:
         main:
           containers:
             main:
+              env:
+                # Workaround for immich v3.4.2 metrics-400 bug (immich-app/immich#33466):
+                # exporter builds its base URL from IMMICH_HOST without IPv6 brackets
+                # ("http://:::8081/" -> invalid URL -> 400 on every scrape). Pods are
+                # IPv4-only, so binding IPv4 has no cost. Remove once v3.4.3+ or v4.x
+                # (fixes #33480/#33488) is released and targets stay up.
+                IMMICH_HOST: "0.0.0.0"
               resources: # I run this WAY below the 'minimum spec' defined https://immich.app/docs/install/requirements/#hardware be aware when updating this frequently causes issues
                 limits:
                   cpu: 2
