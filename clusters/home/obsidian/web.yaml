@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: obsidian
-          image: lscr.io/linuxserver/obsidian:v1.14.5-ls151
+          image: lscr.io/linuxserver/obsidian:v1.15.1-ls157
           env:
             - name: PUID
               value: "1000"
